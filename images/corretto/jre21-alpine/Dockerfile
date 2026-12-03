@@ -18,7 +18,8 @@ LABEL org.opencontainers.image.authors="outrage_breath.0t@icloud.com"
 
 # The system packages the headless runtime has on Amazon Linux: fonts for AWT, which draws text without a display
 # (images, PDFs, charts, Excel column widths), and ALSA for javax.sound.
-RUN apk add --no-cache fontconfig font-dejavu font-noto alsa-lib
+RUN apk upgrade --no-cache \
+ && apk add --no-cache fontconfig font-dejavu font-noto alsa-lib
 
 # The runtime and its default-jvm link, at the same paths and with the same environment as the amazoncorretto image.
 COPY --from=jdk /usr/lib/jvm /usr/lib/jvm

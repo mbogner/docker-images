@@ -6,6 +6,7 @@ RUN userdel -r ubuntu \
  && groupadd -g 1000 application \
  && useradd -u 1000 -g application -m -d /home/application -s /bin/sh application \
  && apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
  && apt-get install -y --no-install-recommends openjdk-21-jdk \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*

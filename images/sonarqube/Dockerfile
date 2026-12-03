@@ -1,5 +1,5 @@
 # https://hub.docker.com/_/sonarqube
-FROM sonarqube:26.10.0.133078-community
+FROM sonarqube:26.11.0.134175-community
 LABEL org.opencontainers.image.authors="outrage_breath.0t@icloud.com"
 
 # repeated to remember

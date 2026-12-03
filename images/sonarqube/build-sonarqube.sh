@@ -4,9 +4,9 @@ DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 cd "${DIR}"
 source ../../_shared.sh
 
-# https://github.com/insideapp-oss/sonar-apple/releases
+# https://github.com/insideapp-fr/sonar-apple/releases
 APPLE_PLUGIN_VERSION="0.5.1"
-$DOWNLOADS_SCRIPT "https://github.com/insideapp-oss/sonar-apple/releases/download/$APPLE_PLUGIN_VERSION/sonar-apple-plugin-$APPLE_PLUGIN_VERSION.jar" "sonar-apple-plugin-$APPLE_PLUGIN_VERSION.jar"
+$DOWNLOADS_SCRIPT "https://github.com/insideapp-fr/sonar-apple/releases/download/$APPLE_PLUGIN_VERSION/sonar-apple-plugin-$APPLE_PLUGIN_VERSION.jar" "sonar-apple-plugin-$APPLE_PLUGIN_VERSION.jar"
 
 # https://github.com/dependency-check/dependency-check-sonar-plugin/releases
 DEPENDENCY_CHECK_VERSION="6.0.0"
@@ -21,7 +21,7 @@ SONAR_YAML_VERSION="1.9.1"
 $DOWNLOADS_SCRIPT "https://github.com/sbaudoin/sonar-yaml/releases/download/v$SONAR_YAML_VERSION/sonar-yaml-plugin-$SONAR_YAML_VERSION.jar" "sonar-yaml-plugin-$SONAR_YAML_VERSION.jar"
 
 # https://github.com/mc1arke/sonarqube-community-branch-plugin/releases
-BRANCH_PLUGIN_VERSION="26.10.0"
+BRANCH_PLUGIN_VERSION="26.11.0"
 $DOWNLOADS_SCRIPT "https://github.com/mc1arke/sonarqube-community-branch-plugin/releases/download/$BRANCH_PLUGIN_VERSION/sonarqube-community-branch-plugin-$BRANCH_PLUGIN_VERSION.jar" "sonarqube-community-branch-plugin-$BRANCH_PLUGIN_VERSION.jar"
 $DOWNLOADS_SCRIPT "https://github.com/mc1arke/sonarqube-community-branch-plugin/releases/download/$BRANCH_PLUGIN_VERSION/sonarqube-webapp.zip" "sonarqube-webapp-$BRANCH_PLUGIN_VERSION.zip"
 
@@ -36,7 +36,7 @@ cp "$DOWNLOADS_DIR/sonarqube-community-branch-plugin-$BRANCH_PLUGIN_VERSION.jar"
 cp "$DOWNLOADS_DIR/sonarqube-webapp-$BRANCH_PLUGIN_VERSION.zip" web/sonarqube-webapp.zip
 
 # https://hub.docker.com/_/sonarqube
-SONAR_VERSION=26.10.0.133078-community
+SONAR_VERSION=26.11.0.134175-community
 docker pull sonarqube:$SONAR_VERSION
 build "sonarqube" "$PWD" "mbopm/sonarqube" "$SONAR_VERSION" "latest"
 rm -rf ./plugins ./web

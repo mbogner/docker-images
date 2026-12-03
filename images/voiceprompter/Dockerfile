@@ -1,6 +1,6 @@
 # https://github.com/kosuvorov/VoicePrompter - no releases, build from pinned upstream commit.
 # When bumping the commit, check that all patches in patches/ still apply.
-ARG VOICEPROMPTER_COMMIT=99e08a0586fda9c3226c48207c787d6214a2e2a5
+ARG VOICEPROMPTER_COMMIT=895bdcfb1b04bfee13acb496131629fe5b02f37d
 
 FROM node:26-alpine AS builder
 ARG VOICEPROMPTER_COMMIT

@@ -1,7 +1,8 @@
 FROM amazoncorretto:25-al2023-headless
 LABEL org.opencontainers.image.authors="outrage_breath.0t@icloud.com"
 
-RUN dnf install -y shadow-utils \
+RUN dnf upgrade -y \
+ && dnf install -y shadow-utils \
  && groupadd -g 1000 application \
  && useradd -u 1000 -g application -m -d /home/application -s /bin/sh application \
  && dnf remove -y shadow-utils \

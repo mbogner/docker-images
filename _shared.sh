@@ -17,7 +17,7 @@ export KAFKA_VERSION
 ####################################################################################
 # latest of debezium version see https://repo1.maven.org/maven2/io/debezium/debezium-connector-postgres/
 ####################################################################################
-DEBEZIUM_VERSION="3.7.0.Final"
+DEBEZIUM_VERSION="3.7.1.Final"
 export DEBEZIUM_VERSION
 
 echo "#############################################################################################################"
