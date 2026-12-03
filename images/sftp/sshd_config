@@ -1,0 +1,28 @@
+Port 22
+HostKey /etc/sftp/keys/ssh_host_ed25519_key
+HostKey /etc/sftp/keys/ssh_host_rsa_key
+HostKey /etc/sftp/keys/ssh_host_ecdsa_key
+
+PermitRootLogin no
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+# Written by entrypoint.sh from KEYS_<user> and /etc/sftp/authorized_keys/<user>/*.pub, root-owned, outside the chroot.
+AuthorizedKeysFile /etc/ssh/authorized_keys/%u
+AllowGroups sftpusers
+
+AllowTcpForwarding no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+GatewayPorts no
+PermitTunnel no
+X11Forwarding no
+PermitTTY no
+PermitUserRC no
+
+Subsystem sftp internal-sftp
+
+# Each user is chrooted to their root-owned home /home/<user> and starts in the writable /home/<user>/data.
+Match Group sftpusers
+    ChrootDirectory %h
+    ForceCommand internal-sftp -d /data
