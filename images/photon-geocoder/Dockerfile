@@ -1,4 +1,4 @@
-FROM mbopm/openjdk:jre-lts-alpine
+FROM mbopm/corretto:jre-lts-alpine
 LABEL org.opencontainers.image.authors="outrage_breath.0t@icloud.com"
 
 # base image sets workdir to /home/application
@@ -6,7 +6,8 @@ COPY photon.jar .
 
 EXPOSE 2322/tcp
 ENTRYPOINT ["java", "-jar", "photon.jar"]
-CMD ["serve"]
+# photon listens on 127.0.0.1 by default, which is unreachable through a published port.
+CMD ["serve", "-listen-ip", "0.0.0.0"]
 
 HEALTHCHECK \
     --interval=10s \

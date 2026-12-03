@@ -38,7 +38,7 @@ set -u
 # a stage run in parallel. A build matched by several patterns belongs to the first one.
 # Builds matched by no pattern run in the last stage.
 BUILD_FIRST=(
-  "corretto/*"   # base of kafka/alpine (jre25-alpine) and docker-dind-alpine-healthcheck (jdk21/25-alpine)
+  "corretto/*"   # base of kafka/alpine, hivemq, photon-geocoder (jre25-alpine) and docker-dind-alpine-healthcheck (jdk21/25-alpine)
   "openjdk/*"    # base of kafka/ubuntu (mbopm/openjdk:jre25-ubuntu)
 )
 

@@ -10,7 +10,7 @@ $DOWNLOADS_SCRIPT "https://github.com/komoot/photon/releases/download/$PHOTO_VER
 cp "$DOWNLOADS_DIR/photon-$PHOTO_VERSION.jar" ./photon.jar
 
 # see README.md for version
-docker pull mbopm/openjdk:jre-lts-alpine
+docker pull mbopm/corretto:jre-lts-alpine
 build "photon-geocoder" "$PWD" "mbopm/photon-geocoder" "$PHOTO_VERSION" "latest"
 
 rm -f photon.jar

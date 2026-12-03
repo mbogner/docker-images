@@ -14,7 +14,7 @@ contains a `photon_data` folder which directly can be mounted as the required vo
   photon-geocoder:
     image: mbopm/photon-geocoder:latest
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:2322:2322"
     volumes:
       - "./photon_data:/home/application/photon_data:rw"
 ```
